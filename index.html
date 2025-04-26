@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elora Music</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- GSAP CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <!-- Three.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+
+<body>
+    <header>
+        <h1 id="logo">EloraMusic</h1>
+        <!-- Search Bar -->
+        <section class="search">
+            <input type="text" id="search-bar" placeholder="Search songs or artists...">
+            <div id="search-results" class="search-results"></div>
+        </section>
+    </header>
+    
+
+    <!-- Theme Toggle -->
+    <button id="theme-toggle" title="Toggle Light/Dark Mode">🌞</button>
+
+    <!-- Hero: Trending Section -->
+    <section class="trending">
+        <h2>Trending</h2>
+        <div class="trending-grid">
+            <div class="card" data-song="0">
+                <img src="assets/images/ayra starr-bad vibes.jpeg" alt="Album Cover">
+                <h3>BadVibes feat Seyi-Vibez</h3>
+                <p>Ayra Starr ft Seyi-Vibez</p>
+                <button class="queue-btn" data-song="0">Add to Queue</button>
+            </div>
+            <div class="card" data-song="1">
+                <img src="assets/images/fido-awolowo.jpeg" alt="Album Cover">
+                <h3>Awolowo</h3>
+                <p>Fido</p>
+                <button class="queue-btn" data-song="1">Add to Queue</button>
+            </div>
+            <div class="card" data-song="2">
+                <img src="assets/images/fido-joy is coming.jpeg" alt="Album Cover">
+                <h3>Joy Is Coming</h3>
+                <p>Fido</p>
+                <button class="queue-btn" data-song="2">Add to Queue</button>
+            </div>
+            <div class="card" data-song="3">
+                <img src="assets/images/arike-kunmi.jpeg" alt="Album Cover">
+                <h3>Arike</h3>
+                <p>Kunmie</p>
+                <button class="queue-btn" data-song="3">Add to Queue</button>
+            </div>
+            <div class="card" data-song="7">
+                <img src="assets/images/Burna-Boy-Love-Damini-AlbumArtwork1.jpg" alt="Album Cover">
+                <h3>Last Last</h3>
+                <p>Burna-Boy</p>
+                <button class="queue-btn" data-song="7">Add to Queue</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Albums Section -->
+    <section class="albums">
+        <h2>Albums</h2>
+        <div class="albums-scroll">
+            <div class="album" data-song="0">
+                <img src="assets/images/ayra starr-bad vibes.jpeg" alt="Album Cover">
+                <p>The Year I Turned 21</p>
+                <button class="queue-btn" data-song="0">Add to Queue</button>
+            </div>
+            <div class="album" data-song="1">
+                <img src="assets/images/fido-awolowo.jpeg" alt="Album Cover">
+                <p>Awolowo</p>
+                <button class="queue-btn" data-song="1">Add to Queue</button>
+            </div>
+            <div class="album" data-song="4">
+                <img src="assets/images/Burna-Boy-I-Told-Them-AlbumArtwork1.jpg" alt="Album Cover">
+                <p>I Told Them</p>
+                <button class="queue-btn" data-song="5">Add to Queue</button>
+            </div>
+            <div class="album" data-song="7">
+                <img src="assets/images/Burna-Boy-Love-Damini-AlbumArtwork1.jpg" alt="Album Cover">
+                <p>Love, Damini</p>
+                <button class="queue-btn" data-song="7">Add to Queue</button>
+            </div>
+            <div class="album" data-song="6">
+                <img src="assets/images/BurnaBoy_African_Giant.jpg" alt="Album Cover">
+                <p>African Giant</p>
+                <button class="queue-btn" data-song="6">Add to Queue</button>
+            </div>
+            <div class="album" data-song="3">
+                <img src="assets/images/arike-kunmi.jpeg" alt="Album Cover">
+                <p>Arike</p>
+                <button class="queue-btn" data-song="3">Add to Queue</button>
+            </div>
+            <div class="album" data-song="2">
+                <img src="assets/images/fido-joy is coming.jpeg" alt="Album Cover">
+                <p>Joy Is Coming</p>
+                <button class="queue-btn" data-song="2">Add to Queue</button>
+            </div>
+          
+        </div>
+    </section>
+
+    <!-- Singles Section -->
+    <section class="singles">
+        <h2>Singles</h2>
+        <ul>
+            <li class="single" data-song="0">
+                <img src="assets/images/ayra starr-bad vibes.jpeg" alt="Single Cover" class="single-cover">
+                <div>
+                    <h3>Bad-Vibes-feat-Seyi-Vibez</h3>
+                    <p>Ayra-Starr ft Seyi-Vibez</p>
+                </div>
+                <button class="queue-btn" data-song="0">Add to Queue</button>
+            </li>
+            <li class="single" data-song="1">
+                <img src="assets/images/fido-awolowo.jpeg" alt="Single Cover" class="single-cover">
+                <div>
+                    <h3>Awolowo</h3>
+                    <p>Fido</p>
+                </div>
+                <button class="queue-btn" data-song="1">Add to Queue</button>
+            </li>
+            <li class="single" data-song="2">
+                <img src="assets/images/fido-joy is coming.jpeg" alt="Single Cover" class="single-cover">
+                <div>
+                    <h3>Joy Is Coming</h3>
+                    <p>Fido</p>
+                </div>
+                <button class="queue-btn" data-song="2">Add to Queue</button>
+            </li>
+            <li class="single" data-song="3">
+                <img src="assets/images/arike-kunmi.jpeg" alt="Single Cover" class="single-cover">
+                <div>
+                    <h3>Arike</h3>
+                    <p>Kunmie</p>
+                </div>
+                <button class="queue-btn" data-song="3">Add to Queue</button>
+            </li>
+            <li class="single" data-song="4">
+                <img src="assets/images/Burna-Boy-I-Told-Them-AlbumArtwork1.jpg" alt="Single Cover" class="single-cover">
+                <div>
+                    <h3>For-My-Hand Ft Ed-Sheeran</h3>
+                    <p>Burna-Boy</p>
+                </div>
+                <button class="queue-btn" data-song="4">Add to Queue</button>
+            </li>
+            <li class="single" data-song="5">
+                <img src="assets/images/Burna-Boy-Love-Damini-AlbumArtwork1.jpg" alt="Single Cover" class="single-cover">
+                <div>
+                    <h3>I-Be-Common-Person</h3>
+                    <p>Burna-Boy</p>
+                </div>
+                <button class="queue-btn" data-song="5">Add to Queue</button>
+            </li>
+            <li class="single" data-song="6">
+                <img src="assets/images/BurnaBoy_African_Giant.jpg" alt="Single Cover" class="single-cover">
+                <div>
+                    <h3>On The Low</h3>
+                    <p>Burna-Boy</p>
+                </div>
+                <button class="queue-btn" data-song="6">Add to Queue</button>
+            </li>
+            <li class="single" data-song="7">
+                <img src="assets/images/Burna-Boy-Love-Damini-AlbumArtwork1.jpg" alt="Single Cover" class="single-cover">
+                <div>
+                    <h3>Last Last</h3>
+                    <p>Burna-Boy</p>
+                </div>
+                <button class="queue-btn" data-song="7">Add to Queue</button>
+            </li>
+             <li class="single" data-song="8">
+                <img src="assets/images/Burna-Boy-I-Told-Them-AlbumArtwork1.jpg" alt="Single Cover" class="single-cover">
+                <div>
+                    <h3>Tested Approved and Trusted</h3>
+                    <p>Burna-Boy</p>
+                </div>
+                <button class="queue-btn" data-song="8">Add to Queue</button>
+            </li>
+        </ul>
+    </section>
+
+    <!-- Music Player -->
+    <div class="player" id="player">
+        <button id="player-toggle" title="Toggle Player View"><i class="fa-solid fa-chevron-up"></i></button>
+        <div class="player-content">
+            <div class="sidebar">
+                <div class="playlist">
+                    <h3>Playlist</h3>
+                    <ul id="player-playlist"></ul>
+                </div>
+                <div class="queue">
+                    <h3>Queue</h3>
+                    <button id="clear-queue">Clear Queue</button>
+                    <ul id="player-queue"></ul>
+                </div>
+            </div>
+            <div class="main-player">
+                <div class="track-info">
+                    <img src="assets/images/ayra starr-bad vibes.jpeg" alt="Current Track" id="track-image">
+                    <div>
+                        <h3 id="track-title">Song Title</h3>
+                        <p id="track-artist">Artist Name</p>
+                    </div>
+                </div>
+                <div class="lyrics">
+                    <h3>Lyrics</h3>
+                    <div id="lyrics-content"></div>
+                </div>
+                <div class="controls">
+                    <button id="shuffle" title="Shuffle"><i class="fa-solid fa-shuffle"></i></button>
+                    <button id="prev" title="Previous"><i class="fa-solid fa-backward"></i></button>
+                    <button id="play-pause" title="Play/Pause"><i class="fa-solid fa-play"></i></button>
+                    <button id="next" title="Next"><i class="fa-solid fa-forward"></i></button>
+                    <button id="repeat" title="Repeat"><i class="fa-solid fa-repeat"></i></button>
+                    <input type="range" id="volume" min="0" max="1" step="0.01" value="1">
+                </div>
+                <div class="progress">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+                <div class="visualizer">
+                    <canvas id="visualizer-canvas"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="audio" src="assets/music/Ayra-Starr-Bad-Vibes-feat-Seyi-Vibez.mp3"></audio>
+    <script src="script.js"></script>
+</body>
+
+</html>
