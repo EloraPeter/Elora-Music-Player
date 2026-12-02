@@ -469,14 +469,20 @@ function updateQueue() {
   queue.forEach((song, index) => {
     const li = document.createElement('li');
     li.dataset.song = playlist.indexOf(song);
-    li.innerHTML = `
-      <img src="${song.image}" alt="${song.title}">
-      <div>
-        <h3>${song.title}</h3>
-        <p>${song.artist}</p>
-      </div>
-      <button class="remove-btn" data-index="${index}">Remove</button>
-    `;
+    const image = document.createElement('img');
+    image.src = song.image;
+    image.alt = `${song.title} cover`;
+    const details = document.createElement('div');
+    const title = document.createElement('h3');
+    title.textContent = song.title;
+    const artist = document.createElement('p');
+    artist.textContent = song.artist;
+    details.append(title, artist);
+    const remove = document.createElement('button');
+    remove.className = 'remove-btn';
+    remove.dataset.index = index;
+    remove.textContent = 'Remove';
+    li.append(image, details, remove);
     li.addEventListener('click', (e) => {
       if (e.target.classList.contains('remove-btn')) return;
       currentTrack = playlist.indexOf(song);
@@ -489,7 +495,7 @@ function updateQueue() {
       updateQueue();
       GSAPAnimation(li);
     });
-    li.querySelector('.remove-btn').addEventListener('click', () => {
+    remove.addEventListener('click', () => {
       queue.splice(index, 1);
       updateQueue();
       GSAPAnimation(li);
@@ -592,13 +598,16 @@ function populatePlaylist() {
   playlist.forEach((song, index) => {
     const li = document.createElement('li');
     li.dataset.song = index;
-    li.innerHTML = `
-      <img src="${song.image}" alt="${song.title}">
-      <div>
-        <h3>${song.title}</h3>
-        <p>${song.artist}</p>
-      </div>
-    `;
+    const image = document.createElement('img');
+    image.src = song.image;
+    image.alt = `${song.title} cover`;
+    const details = document.createElement('div');
+    const title = document.createElement('h3');
+    title.textContent = song.title;
+    const artist = document.createElement('p');
+    artist.textContent = song.artist;
+    details.append(title, artist);
+    li.append(image, details);
     li.addEventListener('click', () => {
       loadTrack(index);
       audio.play();
