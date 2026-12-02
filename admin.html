@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18141d">
+  <title>Manage Music | EloraMusic</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+<body class="admin-page">
+  <header class="admin-header">
+    <a class="back-link" href="index.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to player</a>
+    <h1>Manage your music</h1>
+    <p>Add songs and cover art to this browser’s personal library.</p>
+  </header>
+
+  <main class="admin-layout">
+    <section class="admin-panel">
+      <div class="admin-panel-heading">
+        <div><p class="admin-eyebrow">YOUR LOCAL LIBRARY</p><h2>Add a track</h2></div>
+        <span class="local-badge"><i class="fa-solid fa-lock" aria-hidden="true"></i> Private to this browser</span>
+      </div>
+      <form id="track-form" class="track-form">
+        <label>Song title<input name="title" required maxlength="100" placeholder="e.g. Golden Hour"></label>
+        <label>Artist<input name="artist" required maxlength="100" placeholder="e.g. Ayo Rivers"></label>
+        <label>Album or collection <span class="optional-label">Optional</span><input name="album" maxlength="100" placeholder="Singles"></label>
+        <label class="file-field">Audio file <span class="file-help">MP3, M4A, AAC, WAV, OGG, or FLAC · up to 40 MB</span><input name="audio" type="file" accept="audio/*,.m4a,.aac,.flac" required></label>
+        <label class="file-field">Cover image <span class="file-help">JPG, PNG, or WebP · up to 8 MB</span><input name="cover" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+        <button class="admin-submit" type="submit"><i class="fa-solid fa-plus" aria-hidden="true"></i> Add to library</button>
+        <p id="admin-status" class="admin-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="admin-panel library-panel">
+      <div class="admin-panel-heading"><div><p class="admin-eyebrow">ADDED HERE</p><h2>Your tracks <span id="track-count">(0)</span></h2></div></div>
+      <p id="empty-library" class="empty-library">Your added tracks will appear here. The original songs stay in the player.</p>
+      <ul id="custom-track-list" class="custom-track-list"></ul>
+    </section>
+
+    <aside class="storage-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><p>This editor saves audio and artwork in IndexedDB on this device. It has no sign-in or shared server, so these additions are not published to every visitor or synced to another device.</p></aside>
+  </main>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

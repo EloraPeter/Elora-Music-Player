@@ -1,3 +1,5 @@
+import { listCustomTracks } from './catalog-storage.js';
+
 const audio = document.getElementById('audio');
 const playPauseBtn = document.getElementById('play-pause');
 const prevBtn = document.getElementById('prev');
@@ -523,14 +525,19 @@ searchBar.addEventListener('input', () => {
       const result = document.createElement('div');
       result.className = 'search-result';
       result.dataset.song = playlist.indexOf(song);
-      result.innerHTML = `
-        <img src="${song.image}" alt="${song.title}">
-        <div>
-          <h3>${song.title}</h3>
-          <p>${song.artist}</p>
-        </div>
-        <button class="queue-btn" data-song="${playlist.indexOf(song)}">Add to Queue</button>
-      `;
+      const image = document.createElement('img');
+      image.src = song.image;
+      image.alt = `${song.title} cover`;
+      const details = document.createElement('div');
+      const title = document.createElement('h3');
+      title.textContent = song.title;
+      const artist = document.createElement('p');
+      artist.textContent = song.artist;
+      details.append(title, artist);
+      const queueButton = document.createElement('button');
+      queueButton.className = 'queue-btn';
+      queueButton.textContent = 'Add to Queue';
+      result.append(image, details, queueButton);
       result.addEventListener('click', (e) => {
         if (e.target.classList.contains('queue-btn')) return;
         loadTrack(playlist.indexOf(song));
@@ -604,6 +611,54 @@ function populatePlaylist() {
   });
 }
 populatePlaylist();
+
+function renderFullLibrary() {
+  const grid = document.getElementById('library-grid');
+  const count = document.getElementById('library-count');
+  if (!grid || !count) return;
+  grid.replaceChildren();
+  count.textContent = `${playlist.length} songs`;
+  playlist.forEach((song, index) => {
+    const card = document.createElement('article');
+    card.className = 'library-track';
+    const image = document.createElement('img');
+    image.src = song.image;
+    image.alt = `${song.title} cover`;
+    const details = document.createElement('div');
+    details.className = 'library-track-details';
+    const title = document.createElement('strong');
+    title.textContent = song.title;
+    const artist = document.createElement('span');
+    artist.textContent = song.artist;
+    const actions = document.createElement('div');
+    actions.className = 'library-track-actions';
+    const play = document.createElement('button');
+    play.type = 'button';
+    play.textContent = 'Play';
+    play.addEventListener('click', () => {
+      loadTrack(index);
+      audio.play();
+      audioContext.resume();
+      isPlaying = true;
+      playPauseBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+    });
+    const add = document.createElement('button');
+    add.type = 'button';
+    add.textContent = 'Add to queue';
+    add.addEventListener('click', () => addToQueue(index));
+    details.append(title, artist);
+    actions.append(play, add);
+    card.append(image, details, actions);
+    grid.append(card);
+  });
+}
+
+listCustomTracks({ createUrls: true }).then(tracks => {
+  playlist.push(...tracks);
+  populatePlaylist();
+  renderFullLibrary();
+}).catch(error => console.warn('Personal library could not be loaded:', error));
+renderFullLibrary();
 
 // GSAP Animations
 function GSAPAnimation(element) {

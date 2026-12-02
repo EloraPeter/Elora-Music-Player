@@ -1,0 +1,21 @@
+name: Verify player
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check JavaScript syntax
+        run: |
+          node --input-type=module --check < script.js
+          node --input-type=module --check < admin.js
+          node --input-type=module --check < catalog-storage.js
+      - name: Check patch whitespace
+        run: git diff --check

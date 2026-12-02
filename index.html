@@ -4,7 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Elora Music</title>
+    <title>EloraMusic — your sound, your way</title>
+    <meta name="theme-color" content="#18141d">
+    <meta name="description" content="Play, explore, and build your personal music library with EloraMusic.">
+    <link rel="icon" type="image/svg+xml" href="assets/eloramusic-icon.svg">
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
@@ -19,6 +22,7 @@
 <body>
     <header>
         <h1 id="logo">EloraMusic</h1>
+        <a class="manage-music-link" href="admin.html"><i class="fa-solid fa-music" aria-hidden="true"></i> Manage music</a>
         <!-- Search Bar -->
         <section class="search">
             <input type="text" id="search-bar" placeholder="Search songs or artists...">
@@ -189,6 +193,11 @@
         </ul>
     </section>
 
+    <section class="full-library" aria-labelledby="library-heading">
+        <div class="section-heading"><div><p class="library-eyebrow">YOUR COLLECTION</p><h2 id="library-heading">Full library</h2></div><span id="library-count"></span></div>
+        <div id="library-grid" class="library-grid"></div>
+    </section>
+
     <!-- Music Player -->
     <div class="player" id="player">
         <button id="player-toggle" title="Toggle Player View"><i class="fa-solid fa-chevron-up"></i></button>
@@ -235,7 +244,7 @@
     </div>
 
     <audio id="audio" src="assets/music/Ayra-Starr-Bad-Vibes-feat-Seyi-Vibez.mp3"></audio>
-    <script src="script.js"></script>
+    <script type="module" src="script.js"></script>
 </body>
 
 </html>
